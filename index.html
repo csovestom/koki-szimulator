@@ -470,7 +470,6 @@ th{font-family:var(--mono)}
 #infoCard>button{margin:3px 9px 0;width:calc(100% - 18px)}
 #infoCard .ic-controls{margin:5px 9px 0;padding-top:5px}
 #infoCard{transition:left .32s cubic-bezier(.2,.85,.25,1),top .32s cubic-bezier(.2,.85,.25,1),translate .3s cubic-bezier(.2,.85,.25,1)}
-#srPanel{transition:translate .3s cubic-bezier(.2,.85,.25,1)}
 #infoCard.no-slide,#infoCard.dragging{transition:none}
 .ic-live{display:flex;gap:5px;align-items:stretch;margin:5px 9px 5px;padding:4px;background:#1b1f1a;border:1px solid #0b0d0a;box-shadow:inset 0 1px 3px #000a}
 .ic-front{width:44%;aspect-ratio:216/200;height:auto;flex:none;border-radius:2px;background:linear-gradient(#5d7f99,#a9c2cf 62%,#6f7a5f 63%,#4f5a43)}
@@ -503,36 +502,6 @@ th{font-family:var(--mono)}
 .ic-key::after{content:"";position:absolute;left:8px;top:6px;width:14px;height:7px;background:currentColor;
   clip-path:polygon(0 0,100% 0,100% 100%,76% 100%,76% 48%,50% 48%,50% 100%,30% 100%,30% 48%,0 48%)}
 body.paged #infoCard{max-height:calc(100% - 90px)}
-#srPanel{position:absolute;z-index:6;top:50px;left:50%;transform:translateX(-50%);
-  width:min(340px,calc(100% - 16px));max-height:calc(100% - 58px);overflow:auto;
-  padding:10px;color:#ece4c9;background:var(--grain),linear-gradient(#394331,#252b20);
-  border:1px solid #8c896a;border-radius:5px;box-shadow:inset 0 0 0 3px #161d14,0 7px 18px #000a}
-.sr-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.sr-head strong{padding:3px 7px;background:var(--fibre),#eee4c6;color:#22251d;border:1px solid #080d09;
-  border-radius:2px;font:700 17px/1.15 var(--mono);box-shadow:0 2px 1px #0008}
-.sr-head h2{flex:1;margin:0;font:700 16px/1.2 var(--serif)}
-.sr-head button{min-width:30px;min-height:28px;padding:1px;font-size:18px}
-.sr-display{display:grid;grid-template-columns:minmax(48px,68px) minmax(0,1fr);gap:6px;align-items:stretch}
-#srLamp{display:block;width:100%;height:86px;align-self:center;background:var(--grain),#1b231b;border:1px solid #121910;border-radius:2px}
-.sr-readouts{margin:0;padding:5px 9px;background:var(--grain),#141b13;border:1px solid #0c110b;box-shadow:inset 0 2px 4px #0008}
-.sr-readouts div{display:grid;grid-template-columns:minmax(86px,1fr) minmax(0,1.5fr);gap:6px;padding:4px 0}
-.sr-readouts div+div{border-top:1px solid #6f755748}
-.sr-readouts dt{color:#b8b395;font:600 11px/1.3 var(--sans)}
-.sr-readouts dd{min-width:0;margin:0;font:700 11px/1.3 var(--mono)}
-.sr-position{display:flex;align-items:center;gap:6px}
-.sr-position i{flex:none;width:10px;height:10px;border-radius:50%;background:#42443a;
-  border:1px solid #111;box-shadow:inset 0 1px 2px #000}
-#srPanel[data-state=closed] .sr-position i,#srPanel[data-state=closing] .sr-position i,#srPanel[data-state=opening] .sr-position i{
-  background:#fff3cd;box-shadow:0 0 6px #ffdf8fb0}
-#srPanel[data-state=closing] .sr-position i,#srPanel[data-state=opening] .sr-position i{animation:sr-indicator .6s steps(1) infinite}
-@keyframes sr-indicator{50%{background:#42443a;box-shadow:inset 0 1px 2px #000}}
-@media(prefers-reduced-motion:reduce){#srPanel .sr-position i{animation:none!important}}
-.sr-controls{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.sr-controls button{flex:1;min-height:34px;white-space:normal;line-height:1.15}
-#srPanel .sr-controls button[aria-disabled=true]{opacity:.5;cursor:default}
-.sr-rule,.sr-source{margin:4px 1px 0;line-height:1.35}
-.sr-rule{font-size:11px;color:#e3ddc4}
-.sr-source{font:10px/1.3 var(--mono);color:#c3bc9e}
 .tu-intro{padding:11px 14px;background:var(--card)}
 .tu-intro h3{margin:0 0 4px;font:700 16px/1.2 var(--serif);color:var(--title-ink)}
 .tu-intro p{margin:0;font-size:12.5px;color:var(--ink-body)}
@@ -954,7 +923,6 @@ html:not(.fekvo) body:not(.paged) #phonePanel{max-height:none;overflow:visible;t
         <button id="btnLine" aria-pressed="false">Vonalszakasz</button>
       </div>
       <div class="grp"><button id="camAuto" aria-pressed="true" title="Követő kamera (K). Megtartja a kézzel beállított nagyítást. A térkép elhúzásával 20 másodpercre szünetel." class="on">Követés</button></div>
-      <div class="grp" hidden><button id="aerialBtn" aria-pressed="false" title="A 2018-as légifotó be- és kikapcsolása">Légifotó</button></div>
       <output id="routePrompt" hidden></output>
     </div>
     <small class="map-source" id="mapSource">Terepreferencia · Apple Térképek (2026), saját renderek</small>
@@ -965,27 +933,6 @@ html:not(.fekvo) body:not(.paged) #phonePanel{max-height:none;overflow:visible;t
       </div>
     </div>
     <div id="infoCard" role="dialog" aria-label="Állapot" hidden></div>
-    <section id="srPanel" role="dialog" aria-labelledby="srTitle" hidden>
-      <header class="sr-head">
-        <strong aria-hidden="true">SR2</strong><h2 id="srTitle">Állomási fénysorompó<span class="sr-source"> · SR2</span></h2>
-        <button type="button" id="srClose" aria-label="Sorompóablak bezárása">×</button>
-      </header>
-      <div class="sr-display">
-        <canvas id="srLamp" width="136" height="172" role="img" aria-label="A fénysorompó jelzője"></canvas>
-        <dl class="sr-readouts" aria-live="polite" aria-atomic="true">
-          <div><dt>Pultvisszajelentés</dt><dd class="sr-position"><i aria-hidden="true"></i><span id="srPosition"></span></dd></div>
-          <div><dt>Közúti jelzés</dt><dd id="srRoadSignal"></dd></div>
-          <div><dt>Kézi zárás</dt><dd id="srManual"></dd></div>
-          <div><dt>Felnyitás</dt><dd id="srRelease"></dd></div>
-        </dl>
-      </div>
-      <div class="sr-controls" role="group" aria-label="Kézi működtetés">
-        <button type="button" id="srLock" class="on">Kézi lezárás</button>
-        <button type="button" id="srUnlock">Kézi zárás feloldása</button>
-      </div>
-      <p class="sr-rule">A bejárati jelző a zárt végállás visszajelzése után válthat szabadra.</p>
-      <p class="sr-source">MÁV 18250/2020/MAV, 1.2. pont · Ádándi példa</p>
-    </section>
     <div id="sigWrap"><canvas id="sigView" width="420" height="760" role="button" tabindex="0" aria-label="Jelző közelkép. Kattintásra bezárható." title="Bezárás"></canvas></div>
     <div id="log"></div>
   </div>
@@ -1277,8 +1224,6 @@ const SWAT = {};
 for (const id in SW) { const w = SW[id], R = EDGE[w.R]; Object.assign(w, { id, pos: 'N', target: 'N', moving: false, until: 0, keyOut: false, below: NDEF[R.a === w.node ? R.b : R.a][1] > NDEF[w.node][1] }); SWAT[w.node] = w; }
 const SW_ORDER = Object.keys(SW).sort((a, b) => (parseInt(a.replace('A/', '100')) - parseInt(b.replace('A/', '100'))) || a.localeCompare(b));
 const KS = { KS1: { id: 'KS1', on: true }, KS2: { id: 'KS2', on: true } };
-const SR = { state: 'open', t: 0, manual: false, x: -1e6 };
-const AS = [];
 const STATIONS = {
   KT: { name: 'Kőbánya-Teher', operator: 'Nagy' }, FV: { name: 'Budapest-Ferencváros', operator: 'Kiss' },
   PS: { name: 'Pestszentlőrinc', operator: 'Szabó' }, KP: { name: 'Kispest', operator: 'Molnár' },
@@ -1733,9 +1678,14 @@ function overrunConflict(def) {
   if (!ov) return null;
   for (const r of active) {
     if (routeDir(r.def) === routeDir(def)) continue;
-    if (SEC[ov].lock === r.id || r.def.secs.includes(ov)) return `${def.name}: a(z) ${def.end} jelző mögötti védőszakaszt (${SEC_NAMES[ov] || ov}) a szembe irányú ${r.def.name} vágányút használja. Ha a vonat nem tudna megállni a jelzőnél, a másik vonat útjába futna.`;
+    if (SEC[ov].lock === r.id || r.def.secs.includes(ov)) return `${def.name}: a(z) ${def.end} jelző mögötti védőszakaszt (${secLabel(ov)}) a szembe irányú ${r.def.name} vágányút használja. Ha a vonat nem tudna megállni a jelzőnél, a másik vonat útjába futna.`;
   }
   return null;
+}
+function secLabel(id) {
+  if (SEC_NAMES[id]) return SEC_NAMES[id];
+  const sw = Object.keys(SW).filter(k => SW[k].sec === id);
+  return sw.length ? `${sw.join(', ')}. sz. váltó körzete` : 'összekötő vágányszakasz';
 }
 function routeProblem(def) {
   const bzp = balesetRoute(def);
@@ -1745,8 +1695,8 @@ function routeProblem(def) {
   if (overrun) return overrun;
   for (let i = 0; i < def.secs.length; i++) {
     const s = SEC[def.secs[i]];
-    if (s.lock) return `${def.name}: a(z) ${SEC_NAMES[s.id] || s.id} más vágányútban lezárva (${s.lock}).`;
-    if (s.occ) return `${def.name}: a(z) ${SEC_NAMES[s.id] || s.id} foglalt.` + (SIGS[def.start].kind === 'entry' && i ? ' Foglalt vágányra csak hívójelzéssel lehet bejáratni.' : '');
+    if (s.lock) return `${def.name}: a(z) ${secLabel(s.id)} más vágányútban lezárva (${s.lock}).`;
+    if (s.occ) return `${def.name}: a(z) ${secLabel(s.id)} foglalt.` + (SIGS[def.start].kind === 'entry' && i ? ' Foglalt vágányra csak hívójelzéssel lehet bejáratni.' : '');
   }
   if (def.line) {
     const L = LINES[def.line];
@@ -1951,10 +1901,6 @@ function operateLocalSwitch(id, act) {
   computeAspects();
   return true;
 }
-function toggleKS() {}
-function srRouteHeld() { return false; }
-function setSRManual() {}
-function toggleSR() {}
 const KINDS = {
   S:  { vmax: 80, acc: 0.7, dec: 0.8, emerg: 1.4, spawnV: 70, stops: true, dwell_min: 40, color: '#35507d', stripe: '#d9c88a' },
   EC: { vmax: 100, acc: 0.45, dec: 0.6, emerg: 1.3, spawnV: 90, stops: false, dwell_min: 0, color: '#96392a', stripe: '#e3d6ae' },
@@ -2742,46 +2688,6 @@ function releaseRoutes() {
     if (r.rel.every(Boolean)) cancelRoute(r, true);
   }
 }
-function updateSR() {}
-const cars = [];
-let asCacheKey = '', asCache = new Map();
-function trainXRange(t) {
-  let lo = Infinity, hi = -Infinity;
-  for (const c of t.cover) { const E = EDGE[c.e]; for (const m of [c.lo, c.hi]) { const x = pointAt(E, m)[0]; lo = Math.min(lo, x); hi = Math.max(hi, x); } }
-  return [lo, hi];
-}
-function asActive(a) {
-  if (!a) return false;
-  const key = now + '|' + trains.length;
-  if (asCacheKey !== key) { asCacheKey = key; asCache = new Map(); }
-  if (asCache.has(a)) return asCache.get(a);
-  let on = false;
-  for (const t of trains) {
-    if (t.state !== 'run' || !t.cover.length) continue;
-    const [lo, hi] = trainXRange(t);
-    if (lo <= a.x + 12 && hi >= a.x - 12) { on = true; break; }
-    const head = t.dir > 0 ? hi : lo, ahead = (a.x - head) * t.dir / 2;
-    const reach = t.v > 0.5 ? Math.min(1300, Math.max(600, t.v * 38)) : 150;
-    if (ahead > 0 && ahead < reach) { on = true; break; }
-  }
-  asCache.set(a, on);
-  return on;
-}
-function updateCars(dt) {
-  for (const c of cars) {
-    const closed = c.x === SR.x ? SR.state !== 'open' : asActive(AS.find(a => a.x === c.x));
-    const stopY = -c.dir * 30;
-    let v = c.v;
-    const before = (stopY - c.y) * c.dir;
-    if (closed && before >= 0 && before < 60) v = Math.min(v, before * 0.8);
-    for (const o of cars) if (o !== c && o.x === c.x && o.dir === c.dir) {
-      const gap = (o.y - c.y) * c.dir;
-      if (gap > 0 && gap < 60) v = Math.min(v, Math.max(0, (gap - 26) * 0.8));
-    }
-    c.y += c.dir * v * dt * 0.6;
-    if (c.y * c.dir > 150) { c.y = -c.dir * (150 + rnd() * 500); c.v = 9 + rnd() * 5; }
-  }
-}
 function step(dt) {
   now += dt;
   for (const id in SW) { const w = SW[id]; if (w.moving && now >= w.until) { w.pos = w.target; w.moving = false; } }
@@ -2789,7 +2695,6 @@ function step(dt) {
   for (const tr of trains) if (tr.state === 'pending' && now >= tr.enter) (tr.origin ? trySpawnOrigin(tr) : trySpawn(tr));
   clearParked();
   computeOcc();
-  updateSR();
   computeAspects();
   for (const tr of trains) if (tr.state === 'run') moveTrain(tr, dt);
   balesetTick();
@@ -2798,9 +2703,7 @@ function step(dt) {
       tr.cover.every(c => Object.values(LINES).some(L => L.secs.includes(EDGE[c.e].sec)))) tr.restrict = null;
   releaseRoutes(); serveStored();
   releaseLineDirections();
-  updateSR();
   computeAspects();
-  updateCars(dt);
 }
 const canvas = $('#map'), ctx = canvas.getContext('2d');
 const pc = $('#pultCanvas'), pctx = pc.getContext('2d');
@@ -3107,77 +3010,6 @@ function drawExitSignal(c, cm, id, nx, ny, kind, aspect, head, scale) {
   return { x: cx, y: cy, rx, ry };
 }
 const hitCache = new Map();
-const crossingBoom = { state: 'open', since: 0, from: 0 };
-function drawCrossingLens(c, x, y, color, radius) {
-  c.beginPath();
-  c.arc(x, y, radius + 0.55, 0, Math.PI * 2);
-  c.fillStyle = '#0a1113';
-  c.fill();
-  c.beginPath();
-  c.arc(x, y, radius, 0, Math.PI * 2);
-  c.fillStyle = color || '#424b4c';
-  if (color) {
-    c.shadowColor = color;
-    c.shadowBlur = 1;
-  }
-  c.fill();
-  c.shadowBlur = 0;
-  c.beginPath();
-  c.arc(x - 0.55, y - 0.62, radius * 0.42, 0, Math.PI * 2);
-  c.fillStyle = color ? '#fff5e3c4' : '#d3ded033';
-  c.fill();
-}
-function drawCrossingSignal(c, x, y, scale, closed, redLeft, whiteLit) {
-  c.save();
-  c.translate(x, y);
-  c.scale(scale, scale);
-  c.beginPath();
-  c.ellipse(1.7, 1.3, 4.8, 2.7, 0, 0, 2 * Math.PI);
-  c.fillStyle = '#15221f7d';
-  c.fill();
-  c.fillStyle = '#798986';
-  c.fillRect(-1.8, -25.3, 3.6, 26);
-  c.fillStyle = '#dfebe2';
-  c.fillRect(-1.8, -25.3, 2.3, 26);
-  c.fillStyle = '#a4b0ac';
-  c.fillRect(-2.45, -2.2, 4.9, 3.6);
-  c.beginPath();
-  c.moveTo(-6.3, -31);
-  c.lineTo(6.3, -18.8);
-  c.moveTo(6.3, -31);
-  c.lineTo(-6.3, -18.8);
-  c.lineCap = 'round';
-  c.strokeStyle = '#273334';
-  c.lineWidth = 5.4;
-  c.stroke();
-  c.strokeStyle = '#f0ebdf';
-  c.lineWidth = 4.25;
-  c.stroke();
-  c.strokeStyle = '#d33c42';
-  c.lineWidth = 2.65;
-  c.stroke();
-  c.strokeStyle = '#fae4d5';
-  c.lineWidth = 0.65;
-  c.stroke();
-  c.beginPath();
-  c.moveTo(-7.3, -18.9);
-  c.lineTo(7.3, -18.9);
-  c.quadraticCurveTo(9.9, -18.9, 9, -16.5);
-  c.lineTo(3.2, -7.7);
-  c.quadraticCurveTo(0, -4.5, -3.2, -7.7);
-  c.lineTo(-9, -16.5);
-  c.quadraticCurveTo(-9.9, -18.9, -7.3, -18.9);
-  c.closePath();
-  c.fillStyle = '#141b1e';
-  c.fill();
-  c.strokeStyle = '#f2eee3';
-  c.lineWidth = 1.2;
-  c.stroke();
-  drawCrossingLens(c, -3.9, -15.5, closed && redLeft ? '#ff4d53' : null, 2.3);
-  drawCrossingLens(c, 3.9, -15.5, closed && !redLeft ? '#ff4d53' : null, 2.3);
-  drawCrossingLens(c, 0, -10.5, !closed && whiteLit ? '#f7fbff' : null, 2.25);
-  c.restore();
-}
 const modelTop = -420, modelBottom = 560;
 const modelTileCache = new Map();
 const modelM0 = [[4296, modelTop], [4318, -200], [4334, 0], [4346, 150], [4372, 360], [4398, modelBottom]];
@@ -4158,7 +3990,6 @@ function drawPult(c, cm) {
     lampDot(c, ax - 26 * z * sgn, ay, 3.4 * z, occ ? '#ff2a1a' : null);
     hits.push({ type: 'pLine', id: L.id, x: ax, y: ay, rx: 18 * z, ry: 8 * z });
   }
-  AS.filter(a => a.p).forEach((a, i) => { const [x, y] = W2S(cm, i === 0 ? 520 : 1650 + (i - 1) * 50, 168); const on = asActive(a); lampDot(c, x, y, 3.6 * z, on ? (blink % 0.8 < 0.4 ? '#ff2a1a' : null) : '#f4f0df'); pText(c, a.id, x, y + 13 * z, fs(9)); });
   for (const id in COMMON) {
     const b = COMMON[id]; const [x, y] = W2S(cm, b.x, b.y);
     const lit = armed === id || (id === 'VV' && showStems);
@@ -4249,8 +4080,6 @@ function pultClick(el, at) {
     if (a === 'SK') return manualSwitch(el.id, undefined, true);
     return msg(`A(z) ${el.id}. váltó gombja a „Közös vez.” gombbal együtt kezelendő.`, 'info');
   }
-  if (el.type === 'sr') { if (a === 'KA') return toggleSR(); return msg('Az SR2 gombja a „Közös vez.” gombbal együtt kezelendő.', 'info'); }
-  if (el.type === 'ks') { if (a === 'KA') return toggleKS(el.id); return msg(`A ${el.id} gombja a „Közös vez.” gombbal együtt kezelendő.`, 'info'); }
 }
 function swFacing(w) { const T = EDGE[w.trunk], other = T.a === w.node ? T.b : T.a; return NDEF[other][0] < NDEF[w.node][0] ? 1 : -1; }
 function swArrowRight(w) { return (swFacing(w) > 0) === w.below; }
@@ -4504,11 +4333,6 @@ function mapClick(el, mods) {
   }
   if (el.type === 'signal' || el.type === 'pre') openSigView(el.id);
   if (el.type === 'station') { if (isPaged()) setPage('pult'); else setDeskOpen('pult', true); return; }
-  if (el.type === 'crossing') {
-    if (el.id === 'SR2') openSRPanel();
-    else openInfo({ kind: 'as', id: el.id, w: S2W(cam, el.x, el.y) });
-    return;
-  }
   if (el.type === 'signal') {
     if (mods.shift) { hivo(el.id); selStart = null; return; }
     if (selStart) {
@@ -4636,13 +4460,10 @@ function showTip(e, el) {
   } else if (el.type === 'switch') {
     const w = SW[el.id];
     html = `<b>${el.id}. sz. váltó</b><br>Állás: ${w.moving ? 'állítás alatt…' : w.pos === 'N' ? 'egyenes (+) – a váltójelzőn függőleges fehér téglalap' : 'kitérő (−) – a váltójelzőn a csúcs felől nyíl, a gyök felől vízszintes téglalap'}<br>${SEC[w.sec].lock ? 'Lezárva: ' + SEC[w.sec].lock : SEC[w.sec].occ ? 'Foglalt' : 'Szabad'}<br>Kattintás: állapot és állítás`;
-  } else if (el.type === 'crossing') {
-    html = el.id === 'SR2' ? '<b>SR2 állomási sorompó</b><br>Kattintás: kézi kezelő'
-      : `<b>${AS[el.id].id}</b><br>Kattintás: állapot és magyarázat`;
   } else if (el.type === 'section') {
     const s = SEC[el.id];
     const who = trains.filter(t => t.state === 'run' && t.secs && t.secs.has(el.id)).map(t => t.no).join(', ');
-    html = `<b>${SEC_NAMES[el.id]}</b><br>${s.occ ? 'Foglalt: ' + who : 'Szabad'}${s.lock ? '<br>Lezárva: ' + s.lock : ''}`;
+    html = `<b>${secLabel(el.id)}</b><br>${s.occ ? 'Foglalt: ' + who : 'Szabad'}${s.lock ? '<br>Lezárva: ' + s.lock : ''}`;
   } else if (el.type === 'pre') html = `<b>${el.id} előjelző</b> (${PRE[el.id].main} bejárati jelző előtt)<br>Kattintás: közelkép`;
   else if (el.type === 'station') html = '<b>Kőbánya-Kispest</b><br>Kattintás: állomási kezelőpult';
   else if (el.type === 'end') html = `<b>${LINES[el.id].name}</b> – kattintás a szolgálati telefonhoz`;
@@ -4696,7 +4517,6 @@ window.addEventListener('keydown', e => {
     return;
   }
   if (e.ctrlKey || e.metaKey || e.altKey) return;
-  if (e.key === 'Escape' && !srPanel.hidden) { closeSRPanel(); return; }
   if (e.key === 'Escape' && !phonePanel.hidden) { closePhone(); return; }
   if (e.key === 'Escape') {
     selStart = null; armed = null; pStart = null; closeInfo();
@@ -5614,45 +5434,7 @@ infoCard.addEventListener('dblclick', e => {
   delete LAYOUT.info; delete LAYOUT.infoW; delete LAYOUT.infoH; saveLayout();
   infoCard.style.width = infoCard.style.height = ''; placeInfo();
 });
-const srPanel = $('#srPanel'), srLamp = $('#srLamp').getContext('2d');
-const srLock = $('#srLock'), srUnlock = $('#srUnlock');
-let srPanelKey = '', srLampKey = '';
-function renderSRPanel() {
-  if (srPanel.hidden) return;
-  const held = srRouteHeld() || SEC.WX.occ;
-  const key = JSON.stringify([SR.state, SR.manual, held]);
-  if (key === srPanelKey) return;
-  srPanelKey = key;
-  srPanel.dataset.state = SR.state;
-  $('#srPosition').textContent = { open: 'Nyitott végállás', closing: 'Zárás folyamatban', closed: 'Zárt végállás', opening: 'Nyitás folyamatban' }[SR.state];
-  $('#srRoadSignal').textContent = SR.state === 'open' ? 'Villogó fehér' : 'Felváltva villogó vörös';
-  $('#srManual').textContent = SR.manual ? 'Bekapcsolva' : 'Kikapcsolva';
-  $('#srRelease').textContent = held ? 'Vágányút vagy foglaltság tartja zárva' : SR.manual ? 'Kézi zárás feloldásával' : 'Önműködő';
-  srLock.setAttribute('aria-disabled', String(SR.manual));
-  srUnlock.setAttribute('aria-disabled', String(!SR.manual));
-}
-function drawSRLamp() {
-  if (srPanel.hidden) return;
-  const closed = SR.state !== 'open', redLeft = blink % 0.8 < 0.4, whiteLit = blink % 1.2 < 0.6;
-  const key = closed ? 'red-' + redLeft : 'white-' + whiteLit;
-  if (key === srLampKey) return;
-  srLampKey = key;
-  srLamp.clearRect(0, 0, 136, 172);
-  drawCrossingSignal(srLamp, 68, 151, 4, closed, redLeft, whiteLit);
-}
-function openSRPanel() {
-  closeInfo();
-  srPanel.hidden = false;
-  renderSRPanel();
-  drawSRLamp();
-  (SR.manual ? srUnlock : srLock).focus();
-}
-function closeSRPanel() { srPanel.hidden = true; }
-srLock.onclick = () => setSRManual(true);
-srUnlock.onclick = () => setSRManual(false);
-$('#srClose').onclick = closeSRPanel;
 function openInfo(sel) {
-  closeSRPanel();
   const wasHidden = infoCard.hidden;
   infoSel = sel; infoKey = ''; renderInfo();
   if (wasHidden) infoCard.classList.add('no-slide');
@@ -5694,11 +5476,6 @@ function infoData() {
       act: !local && free ? 'Átállítás' : '', sign: true,
       keyLock: local ? { open: w.keyOut, moving: w.moving, pos: w.pos, problem } : null };
   }
-  const a = AS[s.id], on = asActive(a);
-  return { title: a.id === 'útátjáró' ? 'Útátjáró fénysorompója' : `${a.id} fénysorompó`, tone: on ? 'danger' : 'ok',
-    state: on ? 'Tilos jelzés' : 'Szabad jelzés',
-    mean: on ? 'Két piros fény felváltva villog: vonat közeledik, a közúton meg kell állni.' : 'Villogó fehér fény: a sorompó működik, vonat nem közeledik.',
-    why: 'Önműködő: a közeledő vonat kapcsolja be, utána magától kikapcsol. A szolgálattevő nem kezeli' + (a.p ? ', a pulton csak visszajelentő lámpája van.' : '.'), act: '' };
 }
 function renderDepartureControls(d) {
   const expanded = Boolean(infoSel.dispatch);
@@ -5943,7 +5720,7 @@ function deoverlapPopups() {
   const placed = [];
   for (const el of [sw.classList.contains('open') ? sw : null, phonePanel, $('#soundPanel')]) if (vis(el)) placed.push(el.getBoundingClientRect());
   const host = $('#map').parentElement.getBoundingClientRect();
-  for (const el of [infoCard, srPanel]) {
+  for (const el of [infoCard]) {
     if (!vis(el)) { if (el) el.style.translate = ''; continue; }
     const cur = el._dxy || [0, 0], r0 = el.getBoundingClientRect();
     const r = { left: r0.left - cur[0], right: r0.right - cur[0], top: r0.top - cur[1], bottom: r0.bottom - cur[1] };
@@ -6186,12 +5963,11 @@ function tutorSim(real) {
     const dt = Math.min(0.1, left); left -= dt;
     now += dt;
     for (const id in SW) { const w = SW[id]; if (w.moving && now >= w.until) { w.pos = w.target; w.moving = false; } }
-    computeOcc(); updateSR(); computeAspects();
+    computeOcc(); computeAspects();
     for (const tr of trains) if (tr.state === 'run') moveTrain(tr, dt);
     balesetTick();
     computeOcc(); releaseRoutes(); serveStored();
-    releaseLineDirections();
-    updateSR(); computeAspects(); updateCars(dt);
+    releaseLineDirections(); computeAspects();
   }
 }
 function tutorTick() {
@@ -6347,8 +6123,6 @@ function pultTipHtml(el) {
     const w = SW[el.id], s = SEC[w.sec];
     return `<b>${el.id}. sz. váltó</b><br>Állás: ${w.moving ? 'állítás alatt…' : w.pos === 'N' ? 'egyenes (+)' : 'kitérő (−)'}${s.lock ? '<br>Vágányútban lezárva' : s.occ ? '<br>Foglalt' : ''}<br>Állítás: Közös áll. + ez a gomb.`;
   }
-  if (el.type === 'sr') return `<b>SR2 állomási sorompó</b><br>${{ open: 'Nyitva', closing: 'Zár…', closed: 'Lezárva', opening: 'Nyit…' }[SR.state]}<br>Vágányútnál magától zár. Kézi állítás: Közös áll. + SR2.`;
-  if (el.type === 'ks') return `<b>${el.id} kisiklasztó saru</b><br>${KS[el.id].on ? 'Sínen (védő állás)' : 'Levéve'}<br>A rakodóvágányról kiguruló kocsit siklasztja ki, így védi az I. vágányt. Állítás: Közös áll. + ${el.id}.`;
   return '';
 }
 function animateOnce(el, cls) {
@@ -6488,10 +6262,9 @@ function snapshot() {
     trains: trains.map(t => ({ ...t })),
     sw: Object.values(SW).map(w => [w.id, w.pos, w.target, w.moving, w.until, w.keyOut, w.fault || null, w.jam || null]),
     sec: Object.values(SEC).map(s => [s.id, s.occ, s.lock]),
-    SR: { ...SR }, ks: [KS.KS1.on, KS.KS2.on], lines: Object.values(LINES).map(L => L.dir),
+    ks: [KS.KS1.on, KS.KS2.on], lines: Object.values(LINES).map(L => L.dir),
     hivo: Object.values(SIGS).map(s => [s.id, s.hivoUntil]),
     active: active.map(r => ({ ...r, def: r.def.id })),
-    cars,
     phone: PHONE_KEYS.map(k => [k, phoneLines[k]]).map(([k, v]) => [k, { messages: v.messages, sent: v.sent,
       queue: v.queue.map(q => ({ type: q.type, train: q.train.no })), call: v.call && { ...v.call, train: v.call.train.no } }]),
     notified: phoneNotified,
@@ -6504,18 +6277,16 @@ function restore(snap) {
   for (let i = s.trains.length; i < trains.length; i++) if (TRAIN_INIT[i]) Object.assign(trains[i], structuredClone(TRAIN_INIT[i]));
   for (const [id, pos, target, moving, until, keyOut, fault, jam] of s.sw) Object.assign(SW[id], { pos, target, moving, until, keyOut, fault: fault || null, jam: jam || null });
   for (const [id, occ, lock] of s.sec) Object.assign(SEC[id], { occ, lock });
-  Object.assign(SR, s.SR); [KS.KS1.on, KS.KS2.on] = s.ks; Object.values(LINES).forEach((L, i) => { L.dir = s.lines[i]; });
+  [KS.KS1.on, KS.KS2.on] = s.ks; Object.values(LINES).forEach((L, i) => { L.dir = s.lines[i]; });
   for (const [id, until] of s.hivo) SIGS[id].hivoUntil = until;
   active = s.active.map(r => ({ ...r, def: ROUTE[r.def] }));
   for (const k in activeFrom) delete activeFrom[k];
   for (const r of active) activeFrom[r.def.start] = r;
-  s.cars.forEach((c, i) => Object.assign(cars[i], c));
   for (const [k, v] of s.phone) Object.assign(phoneLines[k], { messages: v.messages, sent: v.sent,
     queue: v.queue.map(q => ({ type: q.type, train: TRAIN[q.train] })), call: v.call && { ...v.call, train: TRAIN[v.call.train] } });
   phoneSpeak = { side: null, line: null, until: 0 };
   if (!phonePanel.hidden) renderPhoneLog();
   phoneNotified.clear(); for (const k of s.notified) phoneNotified.add(k);
-  Object.assign(crossingBoom, { state: SR.state === 'closed' ? 'closed' : 'open', since: now, from: SR.state === 'closed' ? 1 : 0 });
   selStart = null; armed = null; pStart = null;
   if (follow && TRAIN[follow].state !== 'run') follow = null;
   computeOcc(); computeAspects();
@@ -6534,7 +6305,7 @@ function stateKey() {
     trains.map(t => [t.state, t.receiveAt, t.dispatchAt, t.dispatchOrder, t.departurePermission, t.awaitDispatch, t.actualTrack]),
     Object.values(SW).map(w => [w.pos, w.target, w.moving, w.keyOut]),
     active.map(r => [r.def.id, !!r.sigReq, r.train || null]),
-    SR.manual, KS.KS1.on, KS.KS2.on, Object.values(LINES).map(L => L.dir),
+    KS.KS1.on, KS.KS2.on, Object.values(LINES).map(L => L.dir),
     Object.values(SIGS).map(g => (g.hivoUntil || 0) > now),
     PHONE_KEYS.map(k => phoneLines[k]).map(v => [v.messages.length, v.queue.length, v.call ? v.call.type + ':' + v.call.stage : null])]);
 }
@@ -6774,7 +6545,6 @@ function focusTrain(tr, keepZoom = false) {
     infoSel.w = p;
     placeInfo();
   } else openInfo({ kind: 'train', id: tr.no, w: p });
-  closeSRPanel();
   renderTT();
 }
 function camTarget() {
@@ -7007,8 +6777,6 @@ function frame(t) {
     drawPult(pctx, pcam); pultGlow = 1;
   }
   drawSigView();
-  renderSRPanel();
-  drawSRLamp();
   autoWindows(real);
   sigAutoHide();
   phoneTalkTick(t);
@@ -7353,10 +7121,6 @@ const SND = (() => {
           if (!head || v.passed.has(key)) continue;
           if (Math.abs(head[0] - n[0]) < 12 && Math.abs(head[1] - n[1]) < 30) { v.passed.add(key); axleClicks(n[0], n[1], speedMs, tr.len || 100, 1); }
         }
-        if (head) for (const a of AS) {
-          const d = (a.x - head[0]) * tr.dir;
-          if (d > 400 && d < 700 && !v.horned.has(a.id + a.x) && speedMs > 4) { v.horned.add(a.id + a.x); horn(tr, v, head[0], head[1], true); }
-        }
         const dwelling = !!tr.dwell, closing = !!tr.dwell?.closing;
         if (dwelling && !v.dwelling) doorAir(pos[0], pos[1]);
         if (closing && !v.dwellClosing) doorChime(pos[0], pos[1], v.type);
@@ -7460,7 +7224,7 @@ const SND = (() => {
       asp: { ...ASP },
       lock: Object.fromEntries(Object.values(SEC).map(s => [s.id, s.lock])),
       occ: Object.fromEntries(Object.values(SEC).map(s => [s.id, s.occ])),
-      cnt: { ...COUNT }, ks: KS.KS1.on + '' + KS.KS2.on, sr: SR.state,
+      cnt: { ...COUNT }, ks: KS.KS1.on + '' + KS.KS2.on,
       lineDir: Object.values(LINES).map(L => L.dir).join(','),
     };
   }
@@ -7588,7 +7352,7 @@ function winClose(el) {
         }
       } });
   }
-  for (const id of ['infoCard', 'phonePanel', 'srPanel', 'soundPanel']) smooth(document.getElementById(id));
+  for (const id of ['infoCard', 'phonePanel', 'soundPanel']) smooth(document.getElementById(id));
 })();
 </script>
 <script>
@@ -7857,7 +7621,7 @@ window.addEventListener('keydown', e => {
     return;
   }
   escWasIdle = e.key === 'Escape' && !selStart && !armed && !pStart && !sigViewId && !swViewId &&
-    !document.querySelector('.modal.open') && (typeof phonePanel === 'undefined' || phonePanel.hidden) && (typeof srPanel === 'undefined' || srPanel.hidden);
+    !document.querySelector('.modal.open') && (typeof phonePanel === 'undefined' || phonePanel.hidden);
 }, true);
 window.addEventListener('keydown', e => { if (e.key === 'Escape' && escWasIdle && !bz.open) { escWasIdle = false; openMenu(); } });
 window.bzMenu = { open: openMenu, close: closeMenu, start: startCourse, autoplay, course: COURSE, state: bz };
