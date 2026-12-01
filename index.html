@@ -3932,7 +3932,7 @@ function drawPult(c, cm) {
     const pp = trimPoly(p, (t.s ? gap : 0) + 2, (t.e ? gap : 0) + 2);
     strokePoly(c, p, '#0d0b08', 7 * z + 1);
     const s = SEC[e.sec];
-    const col = celEdge(e) ? '#f4f0df' : occLit.has(e.id) ? '#ff2a1a' : edgeRouteLocked(e) ? '#f4f0df' : null;
+    const col = occLit.has(e.id) ? '#ff2a1a' : celEdge(e) ? '#f4f0df' : edgeRouteLocked(e) ? '#f4f0df' : null;
     if (col) { c.shadowColor = col; c.shadowBlur = 2 * pultGlow; strokePoly(c, pp, col, 3.6 * z, [10 * z, 3 * z]); c.shadowBlur = 0; }
     else strokePoly(c, pp, '#26221b', 3.6 * z, [10 * z, 3 * z]);
   }
