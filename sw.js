@@ -1,4 +1,4 @@
-const CACHE = 'koki-v32';
+const CACHE = 'koki-v33';
 const FILES = [
   './',
   'index.html',
@@ -29,7 +29,7 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then(res => {
           const copy = res.clone();
           caches.open(CACHE).then(c => c.put('index.html', copy));
