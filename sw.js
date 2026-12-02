@@ -1,4 +1,4 @@
-const CACHE = 'koki-v43';
+const CACHE = 'koki-v44';
 const FILES = [
   './',
   'index.html',
