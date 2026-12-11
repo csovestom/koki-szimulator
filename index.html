@@ -3449,6 +3449,48 @@ function roadXAt(pts, y) {
   }
   return null;
 }
+const ROAD_W_OF = r => r.type <= 2 ? ROAD_W[r.type] : 0;
+(() => {
+  const unit = (x, y) => { const l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
+  const ends = r => [r.pts[0], r.pts[r.pts.length - 1]];
+  const rw = r => ROAD_W_OF(r);
+  const near = pts => (x, y) => {
+    let best = null;
+    for (let i = 1; i < pts.length; i++) {
+      const [ax, ay] = pts[i - 1], [bx, by] = pts[i], dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy || 1;
+      const t = clamp(((x - ax) * dx + (y - ay) * dy) / L, 0, 1), qx = ax + dx * t, qy = ay + dy * t, d = Math.hypot(x - qx, y - qy);
+      if (!best || d < best.d) best = { d, q: [qx, qy], t: unit(dx, dy), end: (i === 1 && t < .02) || (i === pts.length - 1 && t > .98) };
+    }
+    return best;
+  };
+  const roads = modelRoads.filter(r => rw(r) > 0);
+  for (const r of roads) for (const E of ends(r)) for (const h of roads) {
+    if (h === r) continue;
+    for (const F of ends(h)) {
+      const d = Math.hypot(E[0] - F[0], E[1] - F[1]);
+      if (d > 0 && d < (rw(h) + rw(r)) / 2 + 4) { E[0] = F[0]; E[1] = F[1]; }
+    }
+  }
+  for (const r of roads) for (const first of [true, false]) {
+    const pts = r.pts, E = first ? pts[0] : pts[pts.length - 1], F = first ? pts[1] : pts[pts.length - 2];
+    if (roads.some(h => h !== r && ends(h).some(P => P[0] === E[0] && P[1] === E[1]))) continue;
+    let host = null;
+    for (const h of roads) {
+      if (h === r) continue;
+      const hit = near(h.pts)(E[0], E[1]);
+      if (hit && !hit.end && hit.d > .3 && hit.d < (rw(h) + rw(r)) / 2 + 8 && (!host || rw(h) > rw(host.h))) host = { h, ...hit };
+    }
+    if (!host) continue;
+    const u = unit(E[0] - F[0], E[1] - F[1]);
+    let m = [-host.t[1], host.t[0]];
+    if (m[0] * -u[0] + m[1] * -u[1] < 0) m = [-m[0], -m[1]];
+    const cos = -(u[0] * m[0] + u[1] * m[1]);
+    if (cos < .25) continue;
+    const s = ((E[0] - host.q[0]) * m[0] + (E[1] - host.q[1]) * m[1]) / cos;
+    if (-s > Math.hypot(E[0] - F[0], E[1] - F[1]) - 2) continue;
+    E[0] += u[0] * s; E[1] += u[1] * s;
+  }
+})();
 const ROAD_JOINS = (() => {
   const out = [];
   const unit = (x, y) => { const l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
@@ -3912,8 +3954,8 @@ function paintModelTile(c, start, end, y0, y1) {
     roadJoinPass(c, low, 4, '#354336');
     roadStrokePass(c, low, 2, '#b9b7a1');
     roadJoinPass(c, low, 2, '#b9b7a1');
-    roadStrokePass(c, low, 0, r => ROAD_FILL[r.type]);
     roadJoinPass(c, low, 0, r => ROAD_FILL[r.type]);
+    roadStrokePass(c, low, 0, r => ROAD_FILL[r.type]);
     for (const r of low) if (r.type === 2) strokePoly(c, roadCenterPts(r), '#eee1b29e', .7, [8, 7]);
     for (const r of rs) if (r.type === 3) paintRoad(c, r);
   }
